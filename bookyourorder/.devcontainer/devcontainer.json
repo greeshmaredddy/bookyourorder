@@ -1,0 +1,8 @@
+{
+  "name": "Spring Boot Java 21",
+  "image": "mcr.microsoft.com/devcontainers/java:21"
+  ,
+  "containerEnv": {
+    "JAVA_HOME": "/usr/local/sdkman/candidates/java/21.0.9-ms"
+  }
+}

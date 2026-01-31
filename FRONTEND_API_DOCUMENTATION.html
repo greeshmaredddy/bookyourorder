@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookYourOrder - Frontend API Documentation</title>
+    <style>
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; font-size: 11pt; }
+            .container { max-width: 100%; padding: 0; }
+            header { page-break-after: avoid; margin-bottom: 15px; padding: 20px; }
+            section { page-break-inside: avoid; box-shadow: none; border: 1px solid #ddd; margin-bottom: 15px; padding: 15px; }
+            .endpoint { page-break-inside: avoid; }
+            pre { font-size: 9pt; page-break-inside: avoid; }
+            .toc { page-break-after: always; }
+            h2 { page-break-after: avoid; }
+        }
+        
+        .print-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            font-size: 16px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+            z-index: 1000;
+        }
+        
+        .print-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+        
+        .print-btn::before {
+            content: "📄 ";
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f7fa;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            border-radius: 10px;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .version-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-top: 15px;
+        }
+        
+        .toc {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .toc h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .toc ul {
+            list-style: none;
+            columns: 2;
+        }
+        
+        .toc li {
+            padding: 8px 0;
+        }
+        
+        .toc a {
+            color: #333;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .toc a:hover {
+            color: #667eea;
+        }
+        
+        section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        section h2 {
+            color: #667eea;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        section h3 {
+            color: #444;
+            margin: 25px 0 15px 0;
+            font-size: 1.3rem;
+        }
+        
+        section h4 {
+            color: #666;
+            margin: 20px 0 10px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.95rem;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border: 1px solid #e0e0e0;
+        }
+        
+        th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        tr:nth-child(even) {
+            background: #fafafa;
+        }
+        
+        .method {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            min-width: 65px;
+            text-align: center;
+        }
+        
+        .method-get { background: #61affe; color: white; }
+        .method-post { background: #49cc90; color: white; }
+        .method-put { background: #fca130; color: white; }
+        .method-delete { background: #f93e3e; color: white; }
+        .method-patch { background: #50e3c2; color: white; }
+        
+        .auth-required { color: #28a745; font-weight: bold; }
+        .auth-public { color: #6c757d; }
+        
+        .role-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            margin: 2px;
+        }
+        
+        .role-admin { background: #dc3545; color: white; }
+        .role-customer { background: #28a745; color: white; }
+        .role-owner { background: #fd7e14; color: white; }
+        .role-waiter { background: #17a2b8; color: white; }
+        .role-public { background: #6c757d; color: white; }
+        
+        .endpoint-url {
+            font-family: 'Consolas', 'Monaco', monospace;
+            background: #f4f4f4;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9rem;
+        }
+        
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 0.9rem;
+            margin: 15px 0;
+        }
+        
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .warning-box {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .success-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-card .number {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+        
+        .stat-card .label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .validation {
+            font-size: 0.85rem;
+            color: #666;
+        }
+        
+        .required {
+            color: #dc3545;
+            font-weight: bold;
+        }
+        
+        .optional {
+            color: #6c757d;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            margin-top: 30px;
+        }
+        
+        @media print {
+            body { background: white; }
+            section { box-shadow: none; border: 1px solid #ddd; }
+            .toc ul { columns: 1; }
+            header { background: #667eea; }
+        }
+        
+        @media (max-width: 768px) {
+            .toc ul { columns: 1; }
+            header h1 { font-size: 1.8rem; }
+            table { font-size: 0.85rem; }
+            th, td { padding: 8px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍽️ BookYourOrder API</h1>
+            <p>Complete Frontend Developer Documentation</p>
+            <div class="version-badge">API Version: v1 | Generated: January 31, 2026</div>
+        </header>
+
+        <!-- Quick Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="number">67</div>
+                <div class="label">Total Endpoints</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">8</div>
+                <div class="label">API Modules</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">34</div>
+                <div class="label">Public Endpoints</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">4</div>
+                <div class="label">User Roles</div>
+            </div>
+        </div>
+
+        <!-- Table of Contents -->
+        <nav class="toc">
+            <h2>📑 Table of Contents</h2>
+            <ul>
+                <li>🚀 <a href="#getting-started">Getting Started</a></li>
+                <li>🔐 <a href="#authentication">Authentication</a></li>
+                <li>🍽️ <a href="#restaurant">Restaurant API</a></li>
+                <li>📋 <a href="#menu">Menu API</a></li>
+                <li>🛒 <a href="#order">Order API</a></li>
+                <li>💳 <a href="#payment">Payment API</a></li>
+                <li>💰 <a href="#settlement">Settlement API</a></li>
+                <li>🖼️ <a href="#image">Image API</a></li>
+                <li>📊 <a href="#enums">Enums & Constants</a></li>
+                <li>❌ <a href="#errors">Error Handling</a></li>
+            </ul>
+        </nav>
+
+        <!-- Getting Started -->
+        <section id="getting-started">
+            <h2>🚀 Getting Started</h2>
+            
+            <h3>Base URL</h3>
+            <pre>Development: http://localhost:8080
+Production:  https://api.bookyourorder.com</pre>
+
+            <h3>API Version Prefix</h3>
+            <p>All API endpoints are prefixed with <code>/v1/</code></p>
+
+            <h3>Authentication</h3>
+            <p>Most endpoints require JWT authentication. Include the token in the Authorization header:</p>
+            <pre>Authorization: Bearer &lt;your-jwt-token&gt;</pre>
+
+            <h3>Content-Type</h3>
+            <div class="info-box">
+                <strong>JSON Endpoints:</strong> <code>Content-Type: application/json</code><br>
+                <strong>File Upload:</strong> <code>Content-Type: multipart/form-data</code>
+            </div>
+
+            <h3>Response Format</h3>
+            <h4>Success Response</h4>
+            <pre>{
+  "success": true,
+  "message": "Operation completed successfully",
+  "data": { ... }
+}</pre>
+
+            <h4>Error Response</h4>
+            <pre>{
+  "success": false,
+  "message": "Error description",
+  "timestamp": "2026-01-31T10:30:00Z",
+  "requestId": "abc123"
+}</pre>
+
+            <h4>Paginated Response</h4>
+            <pre>{
+  "success": true,
+  "data": [...],
+  "pagination": {
+    "currentPage": 0,
+    "pageSize": 10,
+    "totalPages": 5,
+    "totalElements": 50,
+    "hasNext": true,
+    "hasPrevious": false
+  }
+}</pre>
+
+            <h3>User Roles</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Role</th>
+                        <th>Description</th>
+                        <th>Permissions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="role-badge role-customer">CUSTOMER</span></td>
+                        <td>Regular app users</td>
+                        <td>Browse restaurants/menus, place orders, make payments, view own orders</td>
+                    </tr>
+                    <tr>
+                        <td><span class="role-badge role-owner">RESTAURANT_OWNER</span></td>
+                        <td>Restaurant owners</td>
+                        <td>View own restaurant settlements, dispute settlements</td>
+                    </tr>
+                    <tr>
+                        <td><span class="role-badge role-waiter">WAITER</span></td>
+                        <td>Restaurant staff</td>
+                        <td>View restaurant orders, add waiter notes, update order status</td>
+                    </tr>
+                    <tr>
+                        <td><span class="role-badge role-admin">ADMIN</span></td>
+                        <td>System administrators</td>
+                        <td>Full access to all resources</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Authentication API -->
+        <section id="authentication">
+            <h2>🔐 Authentication API</h2>
+            <p><strong>Base Path:</strong> <code>/v1/auth</code></p>
+            
+            <div class="info-box">
+                BookYourOrder uses OTP-based phone authentication. Users receive a 6-digit OTP via SMS.
+            </div>
+
+            <h3>Endpoints</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Endpoint</th>
+                        <th>Description</th>
+                        <th>Auth</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="method method-post">POST</span></td>
+                        <td class="endpoint-url">/v1/auth/send-otp</td>
+                        <td>Send OTP to phone number</td>
+                        <td><span class="role-badge role-public">Public</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-post">POST</span></td>
+                        <td class="endpoint-url">/v1/auth/verify-otp</td>
+                        <td>Verify OTP and get JWT token</td>
+                        <td><span class="role-badge role-public">Public</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-post">POST</span></td>
+                        <td class="endpoint-url">/v1/auth/register</td>
+                        <td>Register new user</td>
+                        <td><span class="role-badge role-public">Public</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-post">POST</span></td>
+                        <td class="endpoint-url">/v1/auth/admin/create</td>
+                        <td>Create admin user</td>
+                        <td><span class="role-badge role-public">Public</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-get">GET</span></td>
+                        <td class="endpoint-url">/v1/auth/health</td>
+                        <td>Health check</td>
+                        <td><span class="role-badge role-public">Public</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Request/Response DTOs</h3>
+            
+            <h4>POST /v1/auth/send-otp</h4>
+            <p><strong>Request Body:</strong></p>
+            <pre>{
+  "phoneNumber": "+919876543210"  // Required, E.164 format
+}</pre>
+            <p><strong>Response:</strong></p>
+            <pre>{
+  "success": true,
+  "message": "OTP sent successfully"
+}</pre>
+
+            <h4>POST /v1/auth/verify-otp</h4>
+            <p><strong>Request Body:</strong></p>
+            <pre>{
+  "phoneNumber": "+919876543210",  // Required
+  "otp": "123456"                  // Required, 6 digits
+}</pre>
+            <p><strong>Response:</strong></p>
+            <pre>{
+  "success": true,
+  "message": "Login successful",
+  "token": "eyJhbGciOiJIUzI1NiIs...",
+  "user": {
+    "id": 1,
+    "phoneNumber": "+919876543210",
+    "name": "John Doe",
+    "role": "CUSTOMER"
+  }
+}</pre>
+
+            <h4>POST /v1/auth/register</h4>
+            <p><strong>Request Body:</strong></p>
+            <pre>{
+  "phoneNumber": "+919876543210",  // Required
+  "name": "John Doe"               // Required
+}</pre>
+
+            <div class="warning-box">
+                <strong>Rate Limiting:</strong> Maximum 3 OTP requests per minute per phone number.
+                OTP expires after 10 minutes. Maximum 5 verification attempts.
+            </div>
+        </section>
+
+        <!-- Restaurant API -->
+        <section id="restaurant">
+            <h2>🍽️ Restaurant API</h2>
+            <p><strong>Base Path:</strong> <code>/v1/restaurant</code></p>
+
+            <h3>CRUD Endpoints</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Endpoint</th>
+                        <th>Description</th>
+                        <th>Auth</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="method method-post">POST</span></td>
+                        <td class="endpoint-url">/v1/restaurant/create</td>
+                        <td>Create restaurant (multipart)</td>
+                        <td><span class="role-badge role-admin">ADMIN</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-get">GET</span></td>
+                        <td class="endpoint-url">/v1/restaurant</td>
+                        <td>Get admin's restaurants</td>
+                        <td><span class="role-badge role-admin">ADMIN</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-get">GET</span></td>
+                        <td class="endpoint-url">/v1/restaurant/{id}</td>
+                        <td>Get restaurant by ID</td>
+                        <td><span class="role-badge role-public">Public</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-get">GET</span></td>
+                        <td class="endpoint-url">/v1/restaurant/list/active</td>
+                        <td>Get all active restaurants</td>
+                        <td><span class="role-badge role-public">Public</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-put">PUT</span></td>
+                        <td class="endpoint-url">/v1/restaurant/{id}</td>
+                        <td>Update restaurant</td>
+                        <td><span class="role-badge role-admin">ADMIN</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-delete">DELETE</span></td>
+                        <td class="endpoint-url">/v1/restaurant/{id}</td>
+                        <td>Delete restaurant</td>
+                        <td><span class="role-badge role-admin">ADMIN</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Search Endpoints</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Endpoint</th>
+                        <th>Query Parameters</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="method method-get">GET</span></td>
+                        <td class="endpoint-url">/v1/restaurant/search/name</td>
+                        <td><code>name</code>, <code>page</code>, <code>size</code>, <code>sort</code></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-get">GET</span></td>
+                        <td class="endpoint-url">/v1/restaurant/search/cuisine</td>
+                        <td><code>cuisine</code>, <code>page</code>, <code>size</code>, <code>sort</code></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-get">GET</span></td>
+                        <td class="endpoint-url">/v1/restaurant/search/city</td>
+                        <td><code>city</code>, <code>page</code>, <code>size</code>, <code>sort</code></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-get">GET</span></td>
+                        <td class="endpoint-url">/v1/restaurant/search/price</td>
+                        <td><code>minPrice</code>, <code>maxPrice</code>, <code>page</code>, <code>size</code></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-get">GET</span></td>
+                        <td class="endpoint-url">/v1/restaurant/search/nearby</td>
+                        <td><code>lat</code>, <code>lng</code>, <code>radiusKm</code>, <code>page</code>, <code>size</code></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-get">GET</span></td>
+                        <td class="endpoint-url">/v1/restaurant/search/advanced</td>
+                        <td><code>name</code>, <code>cuisine</code>, <code>city</code>, <code>dietType</code>, <code>minRating</code>, <code>hasWifi</code>, <code>hasParking</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Create Restaurant Request</h3>
+            <pre>{
+  "name": "The Great Indian Kitchen",       // Required
+  "description": "Authentic Indian cuisine",
+  "phoneNumber": "+919876543210",
+  "email": "info@restaurant.com",           // Required
+  "website": "https://restaurant.com",
+  "address": "123 Main Street",             // Required
+  "city": "Mumbai",                         // Required
+  "state": "Maharashtra",                   // Required
+  "country": "India",                       // Required
+  "latitude": 19.0760,                      // Required
+  "longitude": 72.8777,                     // Required
+  "cuisineTypes": "Indian,Chinese,Thai",    // Comma-separated
+  "dietType": "Both",                       // "Veg" | "Non-Veg" | "Both"
+  "openingTime": "10:00",
+  "closingTime": "22:00",
+  "averageCostForTwo": 800,
+  "seatingCapacity": 50,
+  "hasParking": true,
+  "hasWifi": true,
+  "serviceType": "BOTH",                    // "SELF_SERVICE" | "WAITER_SERVICE" | "BOTH"
+  "acceptsReservations": true,
+  "hasOutdoorSeating": false,
+  "isActive": true,
+  "priceRange": "MODERATE"                  // "BUDGET" | "MODERATE" | "PREMIUM"
+}</pre>
+
+            <h3>Restaurant Response</h3>
+            <pre>{
+  "id": 1,
+  "name": "The Great Indian Kitchen",
+  "description": "Authentic Indian cuisine",
+  "phoneNumber": "+919876543210",
+  "email": "info@restaurant.com",
+  "address": "123 Main Street",
+  "city": "Mumbai",
+  "state": "Maharashtra",
+  "country": "India",
+  "latitude": 19.0760,
+  "longitude": 72.8777,
+  "cuisineTypes": ["Indian", "Chinese", "Thai"],
+  "dietType": "Both",
+  "rating": 4.5,
+  "reviewCount": 120,
+  "isActive": true,
+  "images": [
+    {
+      "id": 1,
+      "url": "/images/restaurant/1/logo.jpg",
+      "role": "LOGO"
+    }
+  ],
+  "createdAt": "2026-01-15T10:30:00Z",
+  "updatedAt": "2026-01-30T14:20:00Z"
+}</pre>
+        </section>
+
+        <!-- Menu API -->
+        <section id="menu">
+            <h2>📋 Menu API</h2>
+            <p><strong>Base Path:</strong> <code>/v1/menu</code></p>
+
+            <h3>CRUD Endpoints</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Endpoint</th>
+                        <th>Description</th>
+                        <th>Auth</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="method method-post">POST</span></td>
+                        <td class="endpoint-url">/v1/menu/create</td>
+                        <td>Create menu item (multipart)</td>
+                        <td><span class="role-badge role-admin">ADMIN</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-get">GET</span></td>
+                        <td class="endpoint-url">/v1/menu/restaurant/{restaurantId}</td>
+                        <td>Get all menu items for restaurant</td>
+                        <td><span class="role-badge role-public">Public</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-get">GET</span></td>
+                        <td class="endpoint-url">/v1/menu/restaurant/{id}/available</td>
+                        <td>Get available items only</td>
+                        <td><span class="role-badge role-public">Public</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-get">GET</span></td>
+                        <td class="endpoint-url">/v1/menu/restaurant/{id}/category/{category}</td>
+                        <td>Get items by category</td>
+                        <td><span class="role-badge role-public">Public</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-get">GET</span></td>
+                        <td class="endpoint-url">/v1/menu/restaurant/{id}/grouped</td>
+                        <td>Get menu grouped by category</td>
+                        <td><span class="role-badge role-public">Public</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-put">PUT</span></td>
+                        <td class="endpoint-url">/v1/menu/{id}</td>
+                        <td>Update menu item</td>
+                        <td><span class="role-badge role-admin">ADMIN</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-patch">PATCH</span></td>
+                        <td class="endpoint-url">/v1/menu/{id}/availability</td>
+                        <td>Toggle item availability</td>
+                        <td><span class="role-badge role-admin">ADMIN</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-delete">DELETE</span></td>
+                        <td class="endpoint-url">/v1/menu/{id}</td>
+                        <td>Delete menu item</td>
+                        <td><span class="role-badge role-admin">ADMIN</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Search Endpoints</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Endpoint</th>
+                        <th>Query Parameters</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="method method-get">GET</span></td>
+                        <td class="endpoint-url">/v1/menu/search/name</td>
+                        <td><code>restaurantId</code>, <code>name</code>, <code>page</code>, <code>size</code></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-get">GET</span></td>
+                        <td class="endpoint-url">/v1/menu/search/category</td>
+                        <td><code>restaurantId</code>, <code>category</code>, <code>page</code>, <code>size</code></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-get">GET</span></td>
+                        <td class="endpoint-url">/v1/menu/search/price</td>
+                        <td><code>restaurantId</code>, <code>minPrice</code>, <code>maxPrice</code></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-get">GET</span></td>
+                        <td class="endpoint-url">/v1/menu/search/diet</td>
+                        <td><code>restaurantId</code>, <code>dietType</code></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-get">GET</span></td>
+                        <td class="endpoint-url">/v1/menu/search/advanced</td>
+                        <td><code>restaurantId</code>, <code>name</code>, <code>category</code>, <code>dietType</code>, <code>spiceLevel</code>, <code>minPrice</code>, <code>maxPrice</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Create Menu Item Request</h3>
+            <pre>{
+  "name": "Butter Chicken",                 // Required
+  "description": "Creamy tomato-based curry",
+  "price": 350.00,                          // Required, positive
+  "category": "Main Course",                // Required
+  "subCategory": "North Indian",
+  "restaurantId": 1,                        // Required
+  "dietType": "NON_VEG",                    // "VEG" | "NON_VEG" | "VEGAN" | "GLUTEN_FREE"
+  "isAvailable": true,
+  "preparationTime": 20,                    // Minutes
+  "spiceLevel": "MEDIUM",                   // "MILD" | "MEDIUM" | "HOT" | "VERY_HOT"
+  "servingSize": "2 persons",
+  "calories": 450,
+  "ingredients": "chicken,butter,tomato,cream",
+  "allergens": "dairy,nuts",
+  "tags": "bestseller,chef-special",
+  "sortOrder": 1,
+  "discountPrice": 299.00,
+  "protein": 25.5,
+  "carbs": 15.2,
+  "fat": 18.0
+}</pre>
+
+            <h3>Menu Item Response</h3>
+            <pre>{
+  "id": 1,
+  "name": "Butter Chicken",
+  "description": "Creamy tomato-based curry",
+  "price": 350.00,
+  "discountPrice": 299.00,
+  "category": "Main Course",
+  "subCategory": "North Indian",
+  "restaurantId": 1,
+  "dietType": "NON_VEG",
+  "isAvailable": true,
+  "preparationTime": 20,
+  "spiceLevel": "MEDIUM",
+  "servingSize": "2 persons",
+  "calories": 450,
+  "rating": 4.7,
+  "reviewCount": 85,
+  "images": [
+    {
+      "id": 1,
+      "url": "/images/menu/1/primary.jpg",
+      "role": "PRIMARY"
+    }
+  ]
+}</pre>
+        </section>
+
+        <!-- Order API -->
+        <section id="order">
+            <h2>🛒 Order API</h2>
+            <p><strong>Base Path:</strong> <code>/v1/order</code></p>
+
+            <div class="warning-box">
+                <strong>Authentication Required:</strong> All order endpoints require JWT authentication.
+            </div>
+
+            <h3>Endpoints</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Endpoint</th>
+                        <th>Description</th>
+                        <th>Roles</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="method method-post">POST</span></td>
+                        <td class="endpoint-url">/v1/order/create</td>
+                        <td>Create new order</td>
+                        <td><span class="role-badge role-customer">CUSTOMER</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-get">GET</span></td>
+                        <td class="endpoint-url">/v1/order/{id}</td>
+                        <td>Get order by ID</td>
+                        <td><span class="role-badge role-customer">CUSTOMER</span> <span class="role-badge role-admin">ADMIN</span> <span class="role-badge role-waiter">WAITER</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-get">GET</span></td>
+                        <td class="endpoint-url">/v1/order/user/{userId}</td>
+                        <td>Get user's order history</td>
+                        <td><span class="role-badge role-customer">CUSTOMER</span> <span class="role-badge role-admin">ADMIN</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-get">GET</span></td>
+                        <td class="endpoint-url">/v1/order/user/{userId}/restaurant/{restaurantId}</td>
+                        <td>User's orders for specific restaurant</td>
+                        <td><span class="role-badge role-customer">CUSTOMER</span> <span class="role-badge role-admin">ADMIN</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-get">GET</span></td>
+                        <td class="endpoint-url">/v1/order/restaurant/{restaurantId}</td>
+                        <td>All orders for restaurant</td>
+                        <td><span class="role-badge role-admin">ADMIN</span> <span class="role-badge role-waiter">WAITER</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-get">GET</span></td>
+                        <td class="endpoint-url">/v1/order/restaurant/{restaurantId}/active</td>
+                        <td>Active orders for restaurant</td>
+                        <td><span class="role-badge role-admin">ADMIN</span> <span class="role-badge role-waiter">WAITER</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-get">GET</span></td>
+                        <td class="endpoint-url">/v1/order/restaurant/{restaurantId}/status/{status}</td>
+                        <td>Orders by status</td>
+                        <td><span class="role-badge role-admin">ADMIN</span> <span class="role-badge role-waiter">WAITER</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-put">PUT</span></td>
+                        <td class="endpoint-url">/v1/order/{id}/status</td>
+                        <td>Update order status</td>
+                        <td><span class="role-badge role-admin">ADMIN</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-put">PUT</span></td>
+                        <td class="endpoint-url">/v1/order/{id}/waiter-notes</td>
+                        <td>Add waiter notes</td>
+                        <td><span class="role-badge role-admin">ADMIN</span> <span class="role-badge role-waiter">WAITER</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-post">POST</span></td>
+                        <td class="endpoint-url">/v1/order/{id}/clear</td>
+                        <td>Clear all items from order</td>
+                        <td><span class="role-badge role-customer">CUSTOMER</span> <span class="role-badge role-admin">ADMIN</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Create Order Request</h3>
+            <pre>{
+  "orderId": null,                          // Optional - for modifying existing order
+  "restaurantId": 1,                        // Required
+  "userId": 1,                              // Required
+  "items": [                                // Required, non-empty
+    {
+      "menuItemId": 1,                      // Required
+      "quantity": 2,                        // Required, positive
+      "specialInstructions": "Less spicy",
+      "price": 350.00,
+      "discountedPrice": 299.00,
+      "itemName": "Butter Chicken"
+    },
+    {
+      "menuItemId": 3,
+      "quantity": 1,
+      "specialInstructions": null
+    }
+  ]
+}</pre>
+
+            <h3>Order Response</h3>
+            <pre>{
+  "id": 1,
+  "userId": 1,
+  "restaurantId": 1,
+  "restaurantName": "The Great Indian Kitchen",
+  "status": "PENDING",
+  "totalAmount": 948.00,
+  "discountAmount": 102.00,
+  "finalAmount": 846.00,
+  "items": [
+    {
+      "id": 1,
+      "menuItemId": 1,
+      "menuItemName": "Butter Chicken",
+      "quantity": 2,
+      "unitPrice": 350.00,
+      "discountedPrice": 299.00,
+      "totalPrice": 598.00,
+      "specialInstructions": "Less spicy"
+    }
+  ],
+  "waiterNotes": null,
+  "createdAt": "2026-01-31T10:30:00Z",
+  "updatedAt": "2026-01-31T10:30:00Z"
+}</pre>
+
+            <h3>Update Order Status Request</h3>
+            <pre>{
+  "status": "CONFIRMED",                    // Required - see OrderStatus enum
+  "reason": "Kitchen confirmed",            // Optional
+  "waiterId": 5                             // Optional
+}</pre>
+        </section>
+
+        <!-- Payment API -->
+        <section id="payment">
+            <h2>💳 Payment API</h2>
+            <p><strong>Base Path:</strong> <code>/v1/payment</code></p>
+
+            <div class="info-box">
+                <strong>Payment Gateway:</strong> Razorpay integration for secure payments
+            </div>
+
+            <h3>Endpoints</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Endpoint</th>
+                        <th>Description</th>
+                        <th>Auth</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="method method-get">GET</span></td>
+                        <td class="endpoint-url">/v1/payment/fee-config?restaurantId={id}</td>
+                        <td>Get fee configuration</td>
+                        <td><span class="role-badge role-public">Public</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-post">POST</span></td>
+                        <td class="endpoint-url">/v1/payment/initiate</td>
+                        <td>Initiate Razorpay payment</td>
+                        <td><span class="role-badge role-customer">CUSTOMER</span> <span class="role-badge role-admin">ADMIN</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-post">POST</span></td>
+                        <td class="endpoint-url">/v1/payment/verify</td>
+                        <td>Verify payment after checkout</td>
+                        <td><span class="role-badge role-customer">CUSTOMER</span> <span class="role-badge role-admin">ADMIN</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-get">GET</span></td>
+                        <td class="endpoint-url">/v1/payment/{id}</td>
+                        <td>Get payment details</td>
+                        <td><span class="role-badge role-customer">CUSTOMER</span> <span class="role-badge role-admin">ADMIN</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-post">POST</span></td>
+                        <td class="endpoint-url">/v1/payment/failure</td>
+                        <td>Handle payment failure</td>
+                        <td><span class="role-badge role-public">Public</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Fee Config Response</h3>
+            <pre>{
+  "platformFeePercentage": 5.0,
+  "gstPercentage": 18.0,
+  "paymentGatewayFeePercentage": 2.0,
+  "totalFeePercentage": 25.0,
+  "currency": "INR",
+  "description": "Platform fee + GST + Payment gateway fee"
+}</pre>
+
+            <h3>Initiate Payment Request</h3>
+            <pre>{
+  "orderId": 1,                             // Required
+  "restaurantId": 1,                        // Required
+  "userId": 1,                              // Required
+  "amount": 846.00,                         // Required, positive
+  "paymentMethod": "UPI"                    // Required - "UPI" | "CARD" | "NETBANKING" | "WALLET"
+}</pre>
+
+            <h3>Initiate Payment Response</h3>
+            <pre>{
+  "paymentId": 1,
+  "orderId": 1,
+  "razorpayOrderId": "order_ABC123XYZ",
+  "amount": 846.00,
+  "currency": "INR",
+  "status": "PENDING",
+  "keyId": "rzp_test_xxxxx"                 // Razorpay key for frontend
+}</pre>
+
+            <h3>Verify Payment Request</h3>
+            <pre>{
+  "razorpayOrderId": "order_ABC123XYZ",     // Required - from Razorpay
+  "razorpayPaymentId": "pay_DEF456UVW",     // Required - from Razorpay
+  "razorpaySignature": "abc123..."          // Required - from Razorpay
+}</pre>
+
+            <h3>Payment Flow (Frontend)</h3>
+            <div class="success-box">
+                <ol>
+                    <li>Call <code>POST /v1/payment/initiate</code> to create Razorpay order</li>
+                    <li>Use returned <code>razorpayOrderId</code> and <code>keyId</code> to open Razorpay checkout</li>
+                    <li>On success, call <code>POST /v1/payment/verify</code> with Razorpay response</li>
+                    <li>On failure, call <code>POST /v1/payment/failure</code></li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Settlement API -->
+        <section id="settlement">
+            <h2>💰 Settlement API</h2>
+            <p><strong>Base Path:</strong> <code>/v1/settlement</code></p>
+
+            <h3>Endpoints</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Endpoint</th>
+                        <th>Description</th>
+                        <th>Roles</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="method method-post">POST</span></td>
+                        <td class="endpoint-url">/v1/settlement/generate</td>
+                        <td>Generate settlement report</td>
+                        <td><span class="role-badge role-admin">ADMIN</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-get">GET</span></td>
+                        <td class="endpoint-url">/v1/settlement/{id}</td>
+                        <td>Get settlement by ID</td>
+                        <td><span class="role-badge role-admin">ADMIN</span> <span class="role-badge role-owner">OWNER</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-get">GET</span></td>
+                        <td class="endpoint-url">/v1/settlement/restaurant/{restaurantId}</td>
+                        <td>Get restaurant settlements</td>
+                        <td><span class="role-badge role-admin">ADMIN</span> <span class="role-badge role-owner">OWNER</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-get">GET</span></td>
+                        <td class="endpoint-url">/v1/settlement/restaurant/{id}/range</td>
+                        <td>Settlements in date range</td>
+                        <td><span class="role-badge role-admin">ADMIN</span> <span class="role-badge role-owner">OWNER</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-get">GET</span></td>
+                        <td class="endpoint-url">/v1/settlement/pending</td>
+                        <td>Get pending settlements</td>
+                        <td><span class="role-badge role-admin">ADMIN</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-put">PUT</span></td>
+                        <td class="endpoint-url">/v1/settlement/{id}/settle</td>
+                        <td>Mark as settled</td>
+                        <td><span class="role-badge role-admin">ADMIN</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-put">PUT</span></td>
+                        <td class="endpoint-url">/v1/settlement/{id}/paid</td>
+                        <td>Mark as paid</td>
+                        <td><span class="role-badge role-admin">ADMIN</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-put">PUT</span></td>
+                        <td class="endpoint-url">/v1/settlement/{id}/dispute</td>
+                        <td>Dispute settlement</td>
+                        <td><span class="role-badge role-admin">ADMIN</span> <span class="role-badge role-owner">OWNER</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Settlement Response</h3>
+            <pre>{
+  "id": 1,
+  "restaurantId": 1,
+  "periodStart": "2026-01-01",
+  "periodEnd": "2026-01-31",
+  "totalOrders": 150,
+  "grossAmount": 125000.00,
+  "platformFee": 6250.00,
+  "gst": 1125.00,
+  "paymentGatewayFee": 2500.00,
+  "netAmount": 115125.00,
+  "status": "PENDING",
+  "generatedAt": "2026-02-01T00:00:00Z",
+  "settledAt": null,
+  "paidAt": null
+}</pre>
+        </section>
+
+        <!-- Image API -->
+        <section id="image">
+            <h2>🖼️ Image API</h2>
+            <p><strong>Base Path:</strong> <code>/v1/image</code></p>
+
+            <h3>Endpoints</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Endpoint</th>
+                        <th>Description</th>
+                        <th>Auth</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="method method-post">POST</span></td>
+                        <td class="endpoint-url">/v1/image/restaurant/{id}</td>
+                        <td>Upload restaurant image</td>
+                        <td><span class="role-badge role-admin">ADMIN</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-post">POST</span></td>
+                        <td class="endpoint-url">/v1/image/menu/{id}</td>
+                        <td>Upload menu item image</td>
+                        <td><span class="role-badge role-admin">ADMIN</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-get">GET</span></td>
+                        <td class="endpoint-url">/v1/image/restaurant/{id}</td>
+                        <td>Get restaurant images</td>
+                        <td><span class="role-badge role-public">Public</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-get">GET</span></td>
+                        <td class="endpoint-url">/v1/image/restaurant/{id}/primary</td>
+                        <td>Get primary restaurant image</td>
+                        <td><span class="role-badge role-public">Public</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-get">GET</span></td>
+                        <td class="endpoint-url">/v1/image/menu/{id}</td>
+                        <td>Get menu item images</td>
+                        <td><span class="role-badge role-public">Public</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="method method-delete">DELETE</span></td>
+                        <td class="endpoint-url">/v1/image/{id}</td>
+                        <td>Delete image</td>
+                        <td><span class="role-badge role-admin">ADMIN</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Upload Image (Multipart Form)</h3>
+            <pre>POST /v1/image/restaurant/1
+Content-Type: multipart/form-data
+
+file: [binary image data]
+role: "LOGO"                               // "LOGO" | "BANNER" | "COVER" | "GALLERY"</pre>
+
+            <h3>Image Response</h3>
+            <pre>{
+  "id": 1,
+  "url": "/images/restaurant/1/logo_abc123.jpg",
+  "role": "LOGO",
+  "entityType": "RESTAURANT",
+  "entityId": 1,
+  "createdAt": "2026-01-31T10:30:00Z"
+}</pre>
+
+            <div class="info-box">
+                <strong>Supported Formats:</strong> JPEG, PNG, WebP<br>
+                <strong>Max File Size:</strong> 10MB<br>
+                <strong>Image Roles:</strong> LOGO, BANNER, COVER, GALLERY, PRIMARY, SECONDARY
+            </div>
+        </section>
+
+        <!-- Enums & Constants -->
+        <section id="enums">
+            <h2>📊 Enums & Constants</h2>
+
+            <h3>Order Status</h3>
+            <table>
+                <thead>
+                    <tr><th>Value</th><th>Description</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>PENDING</code></td><td>Order created, awaiting confirmation</td></tr>
+                    <tr><td><code>CONFIRMED</code></td><td>Restaurant confirmed the order</td></tr>
+                    <tr><td><code>PREPARING</code></td><td>Kitchen is preparing the order</td></tr>
+                    <tr><td><code>READY</code></td><td>Order is ready for pickup/serving</td></tr>
+                    <tr><td><code>SERVED</code></td><td>Order has been served</td></tr>
+                    <tr><td><code>COMPLETED</code></td><td>Order completed and paid</td></tr>
+                    <tr><td><code>CANCELLED</code></td><td>Order was cancelled</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Payment Status</h3>
+            <table>
+                <thead>
+                    <tr><th>Value</th><th>Description</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>PENDING</code></td><td>Payment initiated, awaiting completion</td></tr>
+                    <tr><td><code>PROCESSING</code></td><td>Payment is being processed</td></tr>
+                    <tr><td><code>SUCCESS</code></td><td>Payment completed successfully</td></tr>
+                    <tr><td><code>FAILED</code></td><td>Payment failed</td></tr>
+                    <tr><td><code>REFUNDED</code></td><td>Payment was refunded</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Payment Method</h3>
+            <table>
+                <thead>
+                    <tr><th>Value</th><th>Description</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>UPI</code></td><td>UPI payment (GPay, PhonePe, etc.)</td></tr>
+                    <tr><td><code>CARD</code></td><td>Credit/Debit card</td></tr>
+                    <tr><td><code>NETBANKING</code></td><td>Internet banking</td></tr>
+                    <tr><td><code>WALLET</code></td><td>Digital wallet</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Diet Type</h3>
+            <table>
+                <thead>
+                    <tr><th>Value</th><th>Description</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>VEG</code></td><td>Vegetarian</td></tr>
+                    <tr><td><code>NON_VEG</code></td><td>Non-vegetarian</td></tr>
+                    <tr><td><code>VEGAN</code></td><td>Vegan (no animal products)</td></tr>
+                    <tr><td><code>GLUTEN_FREE</code></td><td>Gluten-free</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Spice Level</h3>
+            <table>
+                <thead>
+                    <tr><th>Value</th><th>Description</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>MILD</code></td><td>No spice</td></tr>
+                    <tr><td><code>MEDIUM</code></td><td>Moderate spice</td></tr>
+                    <tr><td><code>HOT</code></td><td>Spicy</td></tr>
+                    <tr><td><code>VERY_HOT</code></td><td>Extra spicy</td></tr>
+                </tbody>
+            </table>
+
+            <h3>User Role</h3>
+            <table>
+                <thead>
+                    <tr><th>Value</th><th>Description</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>CUSTOMER</code></td><td>Regular app user</td></tr>
+                    <tr><td><code>RESTAURANT_OWNER</code></td><td>Restaurant owner</td></tr>
+                    <tr><td><code>WAITER</code></td><td>Restaurant staff</td></tr>
+                    <tr><td><code>ADMIN</code></td><td>System administrator</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Error Handling -->
+        <section id="errors">
+            <h2>❌ Error Handling</h2>
+
+            <h3>HTTP Status Codes</h3>
+            <table>
+                <thead>
+                    <tr><th>Code</th><th>Description</th><th>When</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>200</code></td><td>OK</td><td>Successful GET, PUT, PATCH</td></tr>
+                    <tr><td><code>201</code></td><td>Created</td><td>Successful POST (resource created)</td></tr>
+                    <tr><td><code>204</code></td><td>No Content</td><td>Successful DELETE</td></tr>
+                    <tr><td><code>400</code></td><td>Bad Request</td><td>Invalid request body or parameters</td></tr>
+                    <tr><td><code>401</code></td><td>Unauthorized</td><td>Missing or invalid JWT token</td></tr>
+                    <tr><td><code>403</code></td><td>Forbidden</td><td>Insufficient permissions</td></tr>
+                    <tr><td><code>404</code></td><td>Not Found</td><td>Resource doesn't exist</td></tr>
+                    <tr><td><code>409</code></td><td>Conflict</td><td>Resource already exists</td></tr>
+                    <tr><td><code>429</code></td><td>Too Many Requests</td><td>Rate limit exceeded</td></tr>
+                    <tr><td><code>500</code></td><td>Internal Server Error</td><td>Server error</td></tr>
+                </tbody>
+            </table>
+
+            <h3>Error Response Format</h3>
+            <pre>{
+  "success": false,
+  "message": "Validation failed",
+  "errors": {
+    "name": "Name is required",
+    "price": "Price must be positive"
+  },
+  "timestamp": "2026-01-31T10:30:00Z",
+  "requestId": "abc123-def456",
+  "path": "/v1/menu/create"
+}</pre>
+
+            <h3>Common Error Messages</h3>
+            <table>
+                <thead>
+                    <tr><th>Error</th><th>Message</th><th>Solution</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Invalid OTP</td>
+                        <td>Invalid OTP provided. X attempts remaining.</td>
+                        <td>Enter correct 6-digit OTP</td>
+                    </tr>
+                    <tr>
+                        <td>OTP Expired</td>
+                        <td>OTP has expired. Please request a new OTP.</td>
+                        <td>Request new OTP</td>
+                    </tr>
+                    <tr>
+                        <td>Rate Limited</td>
+                        <td>Too many OTP requests. Please try again later.</td>
+                        <td>Wait 1 minute before retry</td>
+                    </tr>
+                    <tr>
+                        <td>Unauthorized</td>
+                        <td>Access denied</td>
+                        <td>Include valid JWT token</td>
+                    </tr>
+                    <tr>
+                        <td>Forbidden</td>
+                        <td>You don't have permission to access this resource</td>
+                        <td>Check user role</td>
+                    </tr>
+                    <tr>
+                        <td>Not Found</td>
+                        <td>Restaurant not found with id: X</td>
+                        <td>Verify resource ID</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <footer>
+            <p>📖 <strong>BookYourOrder API Documentation</strong> | Version 1.0</p>
+            <p>Generated on January 31, 2026</p>
+            <p>Interactive API available at: <code>http://localhost:8080/swagger-ui.html</code></p>
+        </footer>
+    </div>
+    
+    <!-- Print to PDF Button -->
+    <button class="print-btn no-print" onclick="window.print()">Save as PDF</button>
+    
+    <script>
+        // Add smooth scrolling for TOC links
+        document.querySelectorAll('.toc a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Print instructions
+        console.log('📄 To save as PDF: Click the "Save as PDF" button or use Ctrl+P / Cmd+P and select "Save as PDF" as destination.');
+    </script>
+</body>
+</html>

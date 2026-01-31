@@ -1,0 +1,71 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.2)
+
+2026-01-31T04:01:57.289Z  INFO 32828 --- [bookyourorder] [           main] c.b.b.BookyourorderApplication           : Starting BookyourorderApplication v0.0.1-SNAPSHOT using Java 21.0.9 with PID 32828 (/workspaces/bookyourorder/bookyourorder/target/bookyourorder-0.0.1-SNAPSHOT.jar started by codespace in /workspaces/bookyourorder/bookyourorder)
+2026-01-31T04:01:57.299Z DEBUG 32828 --- [bookyourorder] [           main] c.b.b.BookyourorderApplication           : Running with Spring Boot v4.0.2, Spring v7.0.3
+2026-01-31T04:01:57.300Z  INFO 32828 --- [bookyourorder] [           main] c.b.b.BookyourorderApplication           : No active profile set, falling back to 1 default profile: "default"
+2026-01-31T04:01:58.326Z  INFO 32828 --- [bookyourorder] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-01-31T04:01:58.383Z  INFO 32828 --- [bookyourorder] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 46 ms. Found 3 JPA repository interfaces.
+2026-01-31T04:01:58.896Z  INFO 32828 --- [bookyourorder] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-01-31T04:01:58.908Z  INFO 32828 --- [bookyourorder] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-01-31T04:01:58.909Z  INFO 32828 --- [bookyourorder] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.15]
+2026-01-31T04:01:58.934Z  INFO 32828 --- [bookyourorder] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1530 ms
+2026-01-31T04:01:59.097Z  INFO 32828 --- [bookyourorder] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-01-31T04:01:59.157Z  INFO 32828 --- [bookyourorder] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.1.Final
+2026-01-31T04:01:59.732Z  INFO 32828 --- [bookyourorder] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-01-31T04:01:59.757Z  INFO 32828 --- [bookyourorder] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-01-31T04:01:59.988Z  INFO 32828 --- [bookyourorder] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:bookyourorderdb user=SA
+2026-01-31T04:01:59.990Z  INFO 32828 --- [bookyourorder] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-01-31T04:02:00.009Z  WARN 32828 --- [bookyourorder] [           main] org.hibernate.orm.deprecation            : HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-01-31T04:02:00.036Z  INFO 32828 --- [bookyourorder] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:bookyourorderdb]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: BOOKYOURORDERDB/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-01-31T04:02:00.979Z  INFO 32828 --- [bookyourorder] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-01-31T04:02:01.018Z  INFO 32828 --- [bookyourorder] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-01-31T04:02:01.110Z  INFO 32828 --- [bookyourorder] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-01-31T04:02:01.299Z  INFO 32828 --- [bookyourorder] [           main] c.b.b.user.util.JwtTokenUtil             : JWT configuration validated successfully
+2026-01-31T04:02:01.374Z  WARN 32828 --- [bookyourorder] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-01-31T04:02:01.454Z  WARN 32828 --- [bookyourorder] [           main] .s.a.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: b3de2b2a-4261-4781-8ef7-e25612732406
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-01-31T04:02:01.463Z  INFO 32828 --- [bookyourorder] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-01-31T04:02:01.970Z  WARN 32828 --- [bookyourorder] [           main] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'
+2026-01-31T04:02:01.972Z  INFO 32828 --- [bookyourorder] [           main] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-01-31T04:02:01.978Z  INFO 32828 --- [bookyourorder] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-01-31T04:02:01.981Z  INFO 32828 --- [bookyourorder] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-01-31T04:02:01.991Z  INFO 32828 --- [bookyourorder] [           main] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-01-31T04:02:02.007Z ERROR 32828 --- [bookyourorder] [           main] o.s.b.d.LoggingFailureAnalysisReporter   : 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Web server failed to start. Port 8080 was already in use.
+
+Action:
+
+Identify and stop the process that's listening on port 8080 or configure this application to listen on another port.
+
